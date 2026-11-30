@@ -6,7 +6,7 @@
 --   - the "how to play" text from print.qmd's .flyer-intro section
 --   - the "Tread lightly" section from the homepage (index.qmd)
 --   - a QR code to the trail on the website (drawn by flyer/flyer.js), and
---     the site address and description from _quarto.yml
+--     the site name, address and description from _quarto.yml
 
 local poems = dofile(pandoc.path.join({ quarto.project.directory, "poem-data.lua" }))
 local escape = poems.escape
@@ -72,7 +72,7 @@ local function map_figure(blocks)
     escape(img.src), escape(alt), escape(caption)))
 end
 
-local function build(intro, site_url, description)
+local function build(intro, site_url, description, site_name)
   local dir = pandoc.path.join({ quarto.project.directory, "poems" })
   local all = poems.all(dir)
   local tread = section_of(pandoc.path.join({ quarto.project.directory, "index.qmd" }), "Tread lightly")
@@ -112,7 +112,7 @@ local function build(intro, site_url, description)
       '<section class="flyer" id="flyer-%s">'
         .. '<header class="flyer-header">'
         .. '<img src="poems/images/logo.webp" alt="" loading="eager">'
-        .. '<div><p class="flyer-site">Sandstone Sonnets</p>'
+        .. '<div><p class="flyer-site">' .. escape(site_name) .. '</p>'
         .. '<p class="flyer-tagline">%s</p>'
         .. '<p class="flyer-trail">%s</p></div>'
         .. '<div class="flyer-qr-box"><div class="flyer-qr" data-url="%s"></div>'
@@ -162,6 +162,7 @@ function Pandoc(doc)
   if f then f:close() end
   local site_url = (config:match('\n%s*site%-url:%s*"([^"]*)"') or ""):gsub("/$", "")
   local description = config:match('\n%s*description:%s*"([^"]*)"') or ""
+  local site_name = pandoc.utils.stringify(doc.meta["site-name"] or "")
 
   -- Take the .flyer-intro section out of the page; it goes into each flyer.
   local intro = pandoc.Blocks({})
@@ -177,7 +178,7 @@ function Pandoc(doc)
   local result = pandoc.Blocks({})
   for _, b in ipairs(out) do
     if b.t == "Div" and b.identifier == "flyers" then
-      result:extend(build(intro, site_url, description))
+      result:extend(build(intro, site_url, description, site_name))
     else
       result:insert(b)
     end

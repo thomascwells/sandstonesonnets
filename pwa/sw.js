@@ -1,4 +1,4 @@
-// Sandstone Sonnets offline helper (service worker).
+// The site's offline helper (service worker).
 //
 // This is a template: pwa/build_offline.py copies it to the site's sw.js
 // after every render and fills in PRECACHE with the list of every file in

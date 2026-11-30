@@ -49,7 +49,8 @@ def theme_colour():
 
 def write_manifest():
     home = (OUT / "index.html").read_text("utf-8")
-    name = meta(home, "property", "og:site_name") or "Sandstone Sonnets"
+    # The site name comes from website: title in _quarto.yml (via the page).
+    name = meta(home, "property", "og:site_name") or ""
     manifest = {
         "name": name,
         "short_name": name,

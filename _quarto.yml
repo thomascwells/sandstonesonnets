@@ -22,7 +22,7 @@ project:
 freeze: auto
 
 website:
-  title: "Sandstone Sonnets"
+  title: &site-name "Sandstone Sonnets" # the site name: change it only here
   favicon: "/poems/images/favicon.png"
   site-url: "https://sandstonesonnets.com/"
   description: "Short, fun poems about rock formations on the trails around Fruita, Colorado. A scavenger hunt for hikers."
@@ -56,6 +56,11 @@ website:
   margin-header: |
     ![](/poems/images/logo.webp){fig-alt="" .nolightbox}
       
+# The site name (copied from website: title above) and the contact email.
+# Pages use them as {{< meta site-name >}} and {{< meta email >}}.
+site-name: *site-name
+email: "mail@sandstonesonnets.com"
+
 format:
   html:
     theme: 
@@ -73,8 +78,12 @@ format:
 filters:
   - images.lua
   - trail-nav.lua
-  - collapsible-sections.lua
   - trail-flyer.lua
+  # These run after Quarto has filled in {{< meta ... >}} values:
+  - path: collapsible-sections.lua
+    at: post-quarto
+  - path: email-links.lua
+    at: post-quarto
 
   
   

@@ -99,3 +99,19 @@ The site works offline and can be installed on a phone's home screen. Nothing ne
 - **Search-friendly titles:** `trail-nav.lua` gives each poem a browser-tab / search-result title that includes its trail and area (e.g. "The Canyon's Secret Grin · D4, Devil's Canyon, Fruita"), built from its subtitle and categories. The heading on the page is unchanged.
 - **Accessibility helpers in `site.js`:** hint boxes can be opened with the keyboard and are read out by their titles, and the homepage map thumbnails are skipped by screen readers.
 - **Printable trail flyers:** `sandstonesonnets.com/print` has a one-trail flyer for every trail (poems, the first two hints, and a QR code to that trail on the site). They're built from the poem files by `trail-flyer.lua`, so new poems and trails appear automatically. The "how to play" text is in `print.qmd`; the "Tread lightly" text comes from the homepage. Link straight to one trail with e.g. `/print#trail-d4`. The page is hidden from search engines.
+
+# Renaming the site or changing the domain
+
+The site name and contact email are each set in one place, in `_quarto.yml`:
+
+- **Name:** `website: title:` (the line marked "the site name: change it only here"). Pages use it as `{{< meta site-name >}}`, and it also feeds the page titles, link previews, app name and flyer header.
+- **Email:** `email:`. Email links are written as `[Email us](mailto:{{< meta email >}}?subject=...)`.
+
+To move to a new domain:
+
+1. Buy the domain and point its DNS at GitHub Pages (see "Set up domain for publishing" above).
+2. Change `CNAME` and `site-url` in `_quarto.yml`. The canonical links, sitemap, link previews, offline app and flyer QR codes all follow automatically.
+3. After merging, set the new custom domain in the repo's **Settings → Pages** and turn on **Enforce HTTPS**. The site may be unreachable for a few minutes while GitHub issues the certificate.
+4. Anyone who installed the old site on their home screen should delete it and add it again from the new address. "I found it!" progress doesn't carry over to a new domain.
+
+Text that mentions the name on purpose (like the "these aren't sonnets" FAQ joke), the README and this file need updating by hand.

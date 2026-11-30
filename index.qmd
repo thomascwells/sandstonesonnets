@@ -1,5 +1,7 @@
 ---
-title: "Sandstone Sonnets"
+title: "{{< meta site-name >}}"
+pagetitle: "{{< meta site-name >}}" # these two lines keep the tab and link-preview
+title-prefix: ""                    # titles to just the name, not "Name – Name"
 description: "Short, fun poems about rock formations on the trails around Fruita, Colorado. A scavenger hunt for hikers."
 image: "poems/images/share.jpg" # link-preview image (otherwise the first poem's map)
 body-classes: home # hides the description on the page (see styles.css); search engines still use it
@@ -15,7 +17,7 @@ listing:
   image-height: "150px"
 ---
 
-Welcome to Sandstone Sonnets! We're so glad you're here.  
+Welcome to {{< meta site-name >}}! We're so glad you're here.  
 
 On this page you'll find short, whimsical poems written about natural features (mostly rock formations) in and around Fruita, Colorado. These are a bit like a scavenger hunt. See if you can find the landscape features these poems describe. There are plenty of hints if you need them.  
 
@@ -90,4 +92,4 @@ Please remember to always stay on marked trails while you search. The dark, crus
 
 ## Know a rock that deserves a poem? 
 
-Submit it [here](mailto:mail@sandstonesonnets.com?subject=Poem%20Suggestion&body=I%20have%20a%20great%20idea%20for%20a%20poem%20about%20%5Binsert%20location%20here%5D.)!  
+Submit it [here](mailto:{{< meta email >}}?subject=Poem%20Suggestion&body=I%20have%20a%20great%20idea%20for%20a%20poem%20about%20%5Binsert%20location%20here%5D.)!  
