@@ -1,6 +1,6 @@
 ---
 title: "Printable trail flyers"
-description: "Print a one-trail Sandstone Sonnets flyer to share."
+description: "Print a one-trail {{< meta site-name >}} flyer to share."
 trail-flyer: true # the flyers are built from the poems by trail-flyer.lua
 search: false
 page-layout: full
