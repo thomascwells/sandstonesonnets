@@ -6,6 +6,7 @@ description: "Pucker up and blow a kiss to the sky!"
 author: "Rudy"
 date: "2026-03-24"
 # date-modified: "2026-03-24"
+imagination: 2
 draft: false
 categories:
   - fruita

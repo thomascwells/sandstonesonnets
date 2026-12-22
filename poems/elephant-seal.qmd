@@ -6,6 +6,7 @@ description: "Does that seal look hungry to you?"
 author: "Rudy"
 date: "2025-10-19"
 # date-modified: "2025-10-19"
+imagination: 2
 draft: false
 categories:
   - fruita
