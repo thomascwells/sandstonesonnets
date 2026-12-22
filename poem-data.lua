@@ -75,7 +75,7 @@ end
 M.IMAGINATION = {
   "Easy to spot",
   "Squint a little",
-  "Use your imagination",
+  "A bit of a stretch",
   "Dream big",
 }
 
