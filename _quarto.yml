@@ -79,6 +79,7 @@ filters:
   - images.lua
   - trail-nav.lua
   - trail-flyer.lua
+  - poem-page.lua
   # These run after Quarto has filled in {{< meta ... >}} values:
   - path: collapsible-sections.lua
     at: post-quarto

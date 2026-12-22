@@ -6,6 +6,7 @@ description: "When the canyon held the sea"
 author: "Rudy"
 date: "2025-09-28"
 # date-modified: "2025-09-28"
+imagination: 4
 draft: false
 categories:
   - fruita

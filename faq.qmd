@@ -28,6 +28,13 @@ For quick access, you can also add {{< meta site-name >}} to your home screen so
 
 New poems are saved automatically the next time you open the site and have cell service or wi-fi access.
 
+### What does the imagination rating mean? {#imagination}
+
+Each poem has a rating that shows how much imagination it takes to see the shape in the rock:
+
+::: {#imagination-scale}
+:::
+
 ### Can I print the poem and hints instead?
 
 You can print a [one-trail flyer](/print) to take along on your hike. It has the trail's poems and first two hints, along with a QR code that leads to the photo hints, answers, and the rest of the poems on the website.

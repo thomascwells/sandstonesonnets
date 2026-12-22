@@ -6,6 +6,7 @@ description: "The moon is out"
 author: "Rudy"
 date: "2026-10-08"
 # date-modified: "2026-10-08"
+imagination: 1
 draft: false
 categories:
   - fruita

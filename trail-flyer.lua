@@ -134,7 +134,16 @@ local function build(intro, site_url, description, site_name)
         '<article class="flyer-poem"><div class="flyer-verse">'
           .. '<h2 class="flyer-poem-title"><span>%s #%d</span> %s</h2>',
         escape(t), p.n, escape(p.title))))
+      local rating = poems.imagination(p.fm)
+      if rating then
+        blocks:insert(pandoc.RawBlock("html",
+          '<p class="imagination-rating">' .. poems.imagination_badge(rating) .. '</p>'))
+      end
       blocks:extend(verse)
+      if p.fm.author and p.fm.author ~= "" then
+        blocks:insert(pandoc.RawBlock("html",
+          '<p class="poem-byline">&mdash; ' .. escape(p.fm.author) .. '</p>'))
+      end
       blocks:insert(pandoc.RawBlock("html", '</div><div class="flyer-hints">'))
       if hints[1] then
         blocks:insert(pandoc.RawBlock("html", '<p class="flyer-hint-label">Hint 1</p>'))

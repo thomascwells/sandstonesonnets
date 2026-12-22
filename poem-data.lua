@@ -67,6 +67,43 @@ function M.category_link(trail, categories)
   return "/#category=" .. cat:gsub(" ", "%%20")
 end
 
+-- Imagination rating: how much imagination it takes to see the shape in the
+-- rock. Set per poem with `imagination: 1` (up to the number of labels below)
+-- in its front matter. The scale has as many steps as there are labels.
+-- These labels are used everywhere the rating appears (poem pages, the FAQ
+-- and the flyers), so change them only here.
+M.IMAGINATION = {
+  "Easy to spot",
+  "Squint a little",
+  "Use your imagination",
+  "Dream big",
+}
+
+-- The poem's rating as a whole number on the scale, or nil if it has none.
+function M.imagination(fm)
+  local n = tonumber(fm and fm.imagination or "")
+  if n and n == math.floor(n) and M.IMAGINATION[n] then return n end
+  if fm and fm.imagination and fm.imagination ~= "" then
+    quarto.log.warning("imagination should be a whole number from 1 to " .. #M.IMAGINATION .. ", not '"
+      .. fm.imagination .. "' (" .. (fm.title or "a poem") .. ")")
+  end
+end
+
+-- The rating as dots plus its label, e.g. ●●○○ Squint a little.
+-- Screen readers hear "Imagination rating: 2 out of 4, Squint a little".
+function M.imagination_badge(n)
+  local dots = {}
+  for i = 1, #M.IMAGINATION do
+    table.insert(dots, '<span class="imagination-dot' .. (i <= n and " on" or "") .. '"></span>')
+  end
+  local label = M.IMAGINATION[n]
+  return string.format(
+    '<span class="imagination" role="img" aria-label="Imagination rating: %d out of %d, %s">'
+      .. '<span class="imagination-dots" aria-hidden="true">%s</span>'
+      .. '<span class="imagination-label" aria-hidden="true">%s</span></span>',
+    n, #M.IMAGINATION, M.escape(label), table.concat(dots), M.escape(label))
+end
+
 -- Every published poem in `dir`, each as
 -- { file, name, href, title, trail, n, fm, text }, sorted by trail, then number.
 function M.all(dir)

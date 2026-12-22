@@ -99,6 +99,8 @@ The site works offline and can be installed on a phone's home screen. Nothing ne
 - **Search-friendly titles:** `trail-nav.lua` gives each poem a browser-tab / search-result title that includes its trail and area (e.g. "The Canyon's Secret Grin · D4, Devil's Canyon, Fruita"), built from its subtitle and categories. The heading on the page is unchanged.
 - **Accessibility helpers in `site.js`:** hint boxes can be opened with the keyboard and are read out by their titles, and the homepage map thumbnails are skipped by screen readers.
 - **Printable trail flyers:** `sandstonesonnets.com/print` has a one-trail flyer for every trail (poems, the first two hints, and a QR code to that trail on the site). They're built from the poem files by `trail-flyer.lua`, so new poems and trails appear automatically. The "how to play" text is in `print.qmd`; the "Tread lightly" text comes from the homepage. Link straight to one trail with e.g. `/print#trail-d4`. The page is hidden from search engines.
+- **Imagination rating:** add `imagination: 1` (up to 4) to a poem's front matter, e.g. above `draft: false`. It shows as dots plus a label beside the date at the top of the poem page and under the poem's title on its flyer, and the FAQ explains the scale. Poems without a rating show nothing. The labels ("Easy to spot" ... "Dream big") are set once, in `poem-data.lua`; the scale has as many steps as there are labels. A value that isn't a whole number on the scale shows a warning when you render.
+- **Author byline:** each poem is signed at the end ("— Rudy") from its `author:` line, on the page and on its flyer (`poem-page.lua`). Poem pages use the short date ("Sep 14, 2025"), set in `poems/_metadata.yml`.
 
 # Renaming the site or changing the domain
 
