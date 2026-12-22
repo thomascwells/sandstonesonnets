@@ -124,7 +124,32 @@
     });
   }
 
+  // Poem pages: the author is signed at the end of the poem (poem-page.lua),
+  // so remove the Author column at the top and put the imagination rating
+  // beside the Published date instead. Without JavaScript, both simply stay
+  // where poem-page.lua put them.
+  function arrangePoemDetails() {
+    var meta = document.querySelector(".quarto-title-meta");
+    if (!meta || !document.body.classList.contains("poem")) return;
+    if (document.querySelector(".poem-byline")) {
+      meta.querySelectorAll(".quarto-title-meta-heading").forEach(function (h) {
+        if (h.textContent.trim() === "Author") h.parentElement.remove();
+      });
+    }
+    var rating = document.querySelector(".imagination-rating");
+    if (rating) {
+      var column = document.createElement("div");
+      column.innerHTML = '<div class="quarto-title-meta-heading">Imagination</div>' +
+        '<div class="quarto-title-meta-contents"></div>';
+      column.lastChild.appendChild(rating.firstChild);
+      meta.appendChild(column);
+      rating.remove();
+    }
+    meta.classList.add("poem-details");
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    arrangePoemDetails();
     makeHintsAccessible();
     markThumbnailsDecorative();
     openLinkedSection();
